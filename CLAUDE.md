@@ -51,7 +51,6 @@ hirocode-apps の開発ルール。Claude Code はこのファイルをルート
 ### プロダクト・設計の固有ルール
 
 - `main` に入ると GitHub Pages へ自動でデプロイされる。マージは本番への公開になるため、代表だけが行う。
-- `README.md` の「アプリを公開・更新したとき」にある `main` への merge・push は、共通ルール（§2.4、§2.5）に合わせ、PR を作って代表がマージする形に読み替える。
 - `public/<app id>/` のページは各アプリのリポジトリで生成する。ここで直接編集しない。
 - このリポジトリは公開されている。秘密情報を、ファイル・Issue・PR に書かない。
 - `npm run status` は App Store Connect の秘密鍵を使うため、代表が実行する（共通ルール §2.4）。`npm run dev` 中の `/release-status/` も同じ。
