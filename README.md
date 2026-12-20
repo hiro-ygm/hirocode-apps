@@ -33,7 +33,7 @@ URL は `https://hiro-ygm.github.io/hirocode-apps/<app id>/privacy/` など。
 1. `src/data/apps.ts` の該当アプリで `status: 'published'`・`version`・`appStoreUrl`（初回公開時）を更新する
 2. `claude/<app id>-<version>` ブランチで commit・push し、`main` への PR を作る
 3. 代表が PR をマージする（GitHub Pages へ自動デプロイ）
-4. 代表が `npm run status` で Release Status を再生成し、警告が出ていないことを確認する
+4. 代表が手元の `main` を最新にしてから（`git switch main && git pull`）、`npm run status` で Release Status を再生成し、警告が出ていないことを確認する
 
 各アプリの `docs/07-release.md` §1a（承認後の手順 5）からもここを参照する。
 
