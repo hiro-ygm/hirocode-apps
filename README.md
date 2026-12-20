@@ -9,6 +9,7 @@ npm install
 npm run dev        # 開発サーバー
 npm run typecheck
 npm run lint
+npm test           # リリース状況レポートのテスト
 npm run build      # dist/ に出力
 npm run preview    # ビルド結果の確認
 ```
@@ -30,8 +31,9 @@ URL は `https://hiro-ygm.github.io/hirocode-apps/<app id>/privacy/` など。
 ## アプリを公開・更新したとき
 
 1. `src/data/apps.ts` の該当アプリで `status: 'published'`・`version`・`appStoreUrl`（初回公開時）を更新する
-2. `fix/<app id>-<version>` ブランチで commit → `main` へ merge・push（GitHub Pages へ自動デプロイ）
-3. `npm run status` で Release Status を再生成し、警告が出ていないことを確認する
+2. `claude/<app id>-<version>` ブランチで commit・push し、`main` への PR を作る
+3. 代表が PR をマージする（GitHub Pages へ自動デプロイ）
+4. 代表が手元の `main` を最新にしてから（`git switch main && git pull`）、`npm run status` で Release Status を再生成し、警告が出ていないことを確認する
 
 各アプリの `docs/07-release.md` §1a（承認後の手順 5）からもここを参照する。
 
@@ -60,7 +62,7 @@ gitはローカルのrefを見るだけなので、最新にしたい場合は�
 
 ## デプロイ
 
-`main` へのpushで `.github/workflows/deploy.yml` がビルドしGitHub Pagesへデプロイする。
+PR を `main` にマージすると、`.github/workflows/deploy.yml` がビルドしGitHub Pagesへデプロイする。
 リポジトリの Settings → Pages → Source を「GitHub Actions」にしておく。
 `base: './'`（相対パス）でビルドしているため、`/<repo>/` 配下でもカスタムドメインでもそのまま動く。
 
